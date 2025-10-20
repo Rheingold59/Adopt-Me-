@@ -1,0 +1,68 @@
+-- Made by AserialDev
+-- Best adopt me script 2025
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "AserialItemBuyer"
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 270, 0, 220)
+frame.Position = UDim2.new(0.5, -135, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 25)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "Adopt Me Script by Aserial"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 14
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+local function createButton(yPos, text)
+	local btn = Instance.new("TextButton", frame)
+	btn.Position = UDim2.new(0.1,0,yPos,0)
+	btn.Size = UDim2.new(0.8,0,0,25)
+	btn.BackgroundColor3 = Color3.fromRGB(90,90,90)
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 13
+	btn.BorderSizePixel = 0
+	btn.Text = text
+	return btn
+end
+
+local buyBtn = createButton(0.25,"MFR Pets")
+local dropBtn = createButton(0.45,"ALL FR Pets")
+local spawnPetBtn = createButton(0.65,"Spawn Pet")
+
+buyBtn.MouseButton1Click:Connect(function()
+	local clientData = require(ReplicatedStorage.ClientModules.Core.ClientData)
+	local playerData = clientData.get_data()[tostring(player)]
+	for i,v in pairs(playerData.inventory.pets) do
+		v.properties.rideable = true
+		v.properties.flyable = true
+		v.properties.mega_neon = true
+	end
+	print("MFR Pets modifiés")
+end)
+
+dropBtn.MouseButton1Click:Connect(function()
+	local clientData = require(ReplicatedStorage.ClientModules.Core.ClientData)
+	local playerData = clientData.get_data()[tostring(player)]
+	for i,v in pairs(playerData.inventory.pets) do
+		v.properties.rideable = true
+		v.properties.flyable = true
+	end
+	print("ALL FR Pets modifiés")
+end)
+
+spawnPetBtn.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/f4shn/scripts/refs/heads/main/adopt_pet_spawner.lua", true))()
+	print("Spawn Pet exécuté")
+end)
